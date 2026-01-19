@@ -1,0 +1,168 @@
+PORTFOLIO PROJECT STRUCTURE
+===========================
+
+portfolio/
+│
+├── 📄 README.md                    # Complete project documentation
+├── 📄 QUICK_START.md               # 5-minute setup guide
+├── 📄 ARCHITECTURE.md              # System architecture
+├── 📄 DEPLOYMENT.md                # Production deployment guide
+├── 📄 PROJECT_SUMMARY.md           # Project overview
+├── 📄 PROJECT_STRUCTURE.txt        # This file
+├── 📄 package.json                 # Root package (monorepo scripts)
+└── 📄 .gitignore                   # Git ignore rules
+│
+├── 📁 backend/                     # NestJS Backend API
+│   ├── src/
+│   │   ├── auth/                   # Authentication Module
+│   │   │   ├── decorators/
+│   │   │   │   └── roles.decorator.ts
+│   │   │   ├── dto/
+│   │   │   │   └── login.dto.ts
+│   │   │   ├── guards/
+│   │   │   │   ├── jwt-auth.guard.ts
+│   │   │   │   └── roles.guard.ts
+│   │   │   ├── strategies/
+│   │   │   │   └── jwt.strategy.ts
+│   │   │   ├── auth.controller.ts
+│   │   │   ├── auth.service.ts
+│   │   │   └── auth.module.ts
+│   │   │
+│   │   ├── portfolio/              # Portfolio Module
+│   │   │   ├── dto/
+│   │   │   │   ├── update-hero.dto.ts
+│   │   │   │   ├── update-about.dto.ts
+│   │   │   │   ├── update-skills.dto.ts
+│   │   │   │   ├── update-experience.dto.ts
+│   │   │   │   ├── update-projects.dto.ts
+│   │   │   │   ├── update-education.dto.ts
+│   │   │   │   └── update-contact.dto.ts
+│   │   │   ├── schemas/
+│   │   │   │   └── portfolio.schema.ts
+│   │   │   ├── portfolio.controller.ts
+│   │   │   ├── portfolio.service.ts
+│   │   │   └── portfolio.module.ts
+│   │   │
+│   │   ├── users/                  # Users Module
+│   │   │   ├── schemas/
+│   │   │   │   └── user.schema.ts
+│   │   │   ├── users.service.ts
+│   │   │   └── users.module.ts
+│   │   │
+│   │   ├── app.module.ts           # Root module
+│   │   └── main.ts                 # Entry point
+│   │
+│   ├── 📄 env.example              # Environment template
+│   ├── 📄 package.json
+│   ├── 📄 tsconfig.json
+│   ├── 📄 nest-cli.json
+│   ├── 📄 .gitignore
+│   └── 📄 README.md
+│
+└── 📁 frontend/                    # Angular Frontend
+    ├── src/
+    │   ├── app/
+    │   │   ├── core/               # Core Functionality
+    │   │   │   ├── guards/
+    │   │   │   │   └── admin.guard.ts
+    │   │   │   ├── interceptors/
+    │   │   │   │   └── auth.interceptor.ts
+    │   │   │   ├── models/
+    │   │   │   │   ├── portfolio.model.ts
+    │   │   │   │   └── auth.model.ts
+    │   │   │   └── services/
+    │   │   │       ├── auth.service.ts
+    │   │   │       ├── portfolio.service.ts
+    │   │   │       ├── animation.service.ts
+    │   │   │       └── toast.service.ts
+    │   │   │
+    │   │   ├── features/           # Feature Modules
+    │   │   │   ├── auth/
+    │   │   │   │   └── login-modal/
+    │   │   │   │       └── login-modal.component.ts
+    │   │   │   └── portfolio/
+    │   │   │       ├── components/
+    │   │   │       │   ├── hero/
+    │   │   │       │   │   └── hero.component.ts
+    │   │   │       │   ├── about/
+    │   │   │       │   │   └── about.component.ts
+    │   │   │       │   ├── skills/
+    │   │   │       │   │   └── skills.component.ts
+    │   │   │       │   ├── experience/
+    │   │   │       │   │   └── experience.component.ts
+    │   │   │       │   ├── projects/
+    │   │   │       │   │   └── projects.component.ts
+    │   │   │       │   ├── education/
+    │   │   │       │   │   └── education.component.ts
+    │   │   │       │   └── contact/
+    │   │   │       │       └── contact.component.ts
+    │   │   │       └── portfolio.component.ts
+    │   │   │
+    │   │   ├── shared/             # Shared Components & Directives
+    │   │   │   ├── components/
+    │   │   │   │   ├── header/
+    │   │   │   │   │   └── header.component.ts
+    │   │   │   │   └── toast/
+    │   │   │   │       └── toast.component.ts
+    │   │   │   └── directives/
+    │   │   │       ├── scroll-reveal.directive.ts
+    │   │   │       ├── hover-lift.directive.ts
+    │   │   │       ├── stagger-children.directive.ts
+    │   │   │       └── editable.directive.ts
+    │   │   │
+    │   │   └── app.component.ts    # Root component
+    │   │
+    │   ├── environments/
+    │   │   ├── environment.ts
+    │   │   └── environment.prod.ts
+    │   │
+    │   ├── 📄 styles.css           # Global styles + Tailwind
+    │   ├── 📄 main.ts              # Bootstrap
+    │   └── 📄 index.html
+    │
+    ├── 📄 angular.json
+    ├── 📄 package.json
+    ├── 📄 tsconfig.json
+    ├── 📄 tsconfig.app.json
+    ├── 📄 tailwind.config.js
+    ├── 📄 .gitignore
+    └── 📄 README.md
+
+
+FILE COUNT SUMMARY
+==================
+Backend:          ~20 TypeScript files
+Frontend:         ~35 TypeScript files
+Documentation:    7 markdown files
+Configuration:    10+ config files
+Total:            60+ files
+
+TECH STACK
+==========
+Frontend:         Angular 18, TypeScript, Tailwind CSS, RxJS, Signals
+Backend:          NestJS, TypeScript, Passport-JWT
+Database:         MongoDB (Mongoose ODM)
+Authentication:   JWT
+Validation:       class-validator, class-transformer
+
+KEY FEATURES
+============
+✅ Inline editing system (unique!)
+✅ JWT authentication
+✅ Premium animations (scroll-reveal, hover, stagger)
+✅ Fully responsive design
+✅ Accessibility compliant (WCAG)
+✅ Production-ready architecture
+✅ Comprehensive documentation
+
+GETTING STARTED
+===============
+1. cd backend && npm install
+2. cd frontend && npm install
+3. Configure backend/.env
+4. npm run start:dev (backend)
+5. npm start (frontend)
+6. Open http://localhost:4200
+7. Login: admin@portfolio.com / Admin@123456
+
+For detailed instructions, see QUICK_START.md
